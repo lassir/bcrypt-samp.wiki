@@ -16,6 +16,8 @@
 * `callback_format`: The format of the callback's parameters
 * `{Float, _}:...`: Any additional parameters to be passed to the callback
 
+**Return values:** 1 on success, 0 on failure.
+
 **Example:**
 ```
 new password[] = "Hello World!";
@@ -28,6 +30,8 @@ bcrypt_hash(password, 12, "OnPasswordHashed", "d", playerid);
 
 **Parameters:**
 * `dest[]`: The destination array to save the hash to
+
+**Return values:** 1 on success, 0 on failure.
 
 **Example:**
 ```
@@ -52,6 +56,8 @@ public OnPasswordHashed(playerid)
 * `callback_format[]`: The format of the callback's parameters
 * `{Float, _}:...`: Any additional parameters to be passed to the callback
 
+**Return values:** 1 on success, 0 on failure.
+
 **Example:**
 ```
 new password[] = "Hello World!";
@@ -65,6 +71,8 @@ bcrypt_check(password, key, "OnPasswordChecked", "d", playerid);
 
 **Parameters:**
 * (none)
+
+**Return values:** True if the password matches the hash, otherwise false.
 
 **Example:**
 ```
@@ -91,6 +99,8 @@ public OnPasswordChecked(playerid)
 * `hash[]`: The hash you wish to see if it is up-to-date
 * `cost`: The expected cost (work factor)
 
+**Return values:** 1 if the password is outdated and needs to be rehashed, otherwise 0.
+
 **Example:**
 ```
 new key[] = "$2y$12$33T1WbJGYD9YVKpBShTDsOOlS3248tApLCndjz28n0cyWZR1HYXy6";
@@ -107,6 +117,8 @@ if(outdated)
 
 **Parameters:**
 * `value`: The maximum number of theads to use
+
+**Return values:** 1 on success, 0 on failure.
 
 **Example:**
 ```
