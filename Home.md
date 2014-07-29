@@ -4,6 +4,7 @@
 * [bcrypt_check](#bcrypt_check)
 * [bcrypt_is_equal](#bcrypt_is_equal)
 * [bcrypt_needs_rehash](#bcrypt_needs_rehash)
+* [bcrypt_find_cost](#bcrypt_find_cost)
 * [bcrypt_set_thread_limit](#bcrypt_set_thread_limit)
 
 ## <a name="bcrypt_hash"></a>bcrypt_hash
@@ -109,6 +110,35 @@ if(outdated)
 {
 	print("The hash needs to be updated.");
 }
+```
+
+## <a name="bcrypt_find_cost"></a>bcrypt_find_cost
+
+**Description:** Find a cost nearest to a given time target in milliseconds.
+
+**Parameters:**
+* `time_target`: The desired time for the hashing to take (default: 250)
+
+**Return values:** The cost nearest to the time target.
+
+**Example:**
+```
+public OnGameModeInit()
+{
+	// The result will be printed on the console and written to the server log
+	// The function also results the cost as an integer, but more detailed 
+	// results are printed on the log.
+	bcrypt_find_cost();
+	return 1;
+}
+```
+
+**Example output:**
+```
+plugin.bcrypt: Calculating appropriate cost for time target 250 ms...
+plugin.bcrypt: Cost 11: 144 ms (-106 ms)
+plugin.bcrypt: Cost 12: 292 ms (+42 ms)
+plugin.bcrypt: => Best match is cost 12.
 ```
 
 ## <a name="bcrypt_set_thread_limit"></a>bcrypt_set_thread_limit
