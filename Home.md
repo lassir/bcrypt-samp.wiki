@@ -127,7 +127,7 @@ if(outdated)
 public OnGameModeInit()
 {
 	// The result will be printed on the console and written to the server log
-	// The function also results the cost as an integer, but more detailed 
+	// The function also returns the cost as an integer, but more detailed 
 	// results are printed on the log.
 	bcrypt_find_cost();
 	return 1;
