@@ -6,6 +6,7 @@
 * [bcrypt_needs_rehash](#bcrypt_needs_rehash)
 * [bcrypt_find_cost](#bcrypt_find_cost)
 * [bcrypt_set_thread_limit](#bcrypt_set_thread_limit)
+* [bcrypt_debug](#bcrypt_debug)
 
 ## <a name="bcrypt_hash"></a>bcrypt_hash
 **Description:** Calculate a bcrypt hash for a given string, using the given work factor.
@@ -156,6 +157,35 @@ public OnGameModeInit()
 {
 	// Say the CPU has 8 threads, but we only want to use 3 concurrent threads at most
 	bcrypt_set_thread_limit(3);
+	return 1;
+}
+```
+
+## <a name="bcrypt_debug"></a>bcrypt_debug
+
+**Description:** Set the debugging level of the plugin.
+
+**Parameters:**
+* `level`: The verbosity of the log. 
+
+Allowed values:
+```BCRYPT_LOG_FATAL, 
+BCRYPT_LOG_ERROR, 
+BCRYPT_LOG_WARNING, 
+BCRYPT_LOG_INFO, 
+BCRYPT_LOG_DEBUG, 
+BCRYPT_LOG_TRACE
+```
+
+**Return values:** 1 on success, 0 on failure.
+
+**Example:**
+```
+public OnGameModeInit()
+{
+	// Set the debugging level to log warnings
+	// Please note that BCRYPT_LOG_ERROR is the recommended value on production servers
+	bcrypt_debug(BCRYPT_LOG_WARNING);
 	return 1;
 }
 ```
